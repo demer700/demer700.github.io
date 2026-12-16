@@ -115,9 +115,48 @@ h1 {
   letter-spacing: -.063em;
 }
 h1 span { display: block; color: #53565d }
+.home::before { position: fixed }
+.home main { display: block; padding: 0 }
+.hero {
+  min-height: calc(100vh - var(--head));
+  min-height: calc(100svh - var(--head));
+  display: grid;
+  align-content: center;
+  padding-block: 2.5rem calc(2.5rem + var(--head) * .75);
+}
+.hero h1 { margin-bottom: 0 }
+.scroll-link {
+  position: absolute;
+  bottom: 1.25rem;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #44464c;
+  text-underline-offset: .25em;
+}
+.scroll-link:is(:focus-visible, :hover) { color: #101114; text-decoration: underline }
+.details {
+  min-height: calc(100svh - var(--foot));
+  display: grid;
+  align-content: center;
+  gap: clamp(2.25rem, 6vh, 4rem);
+  padding-block: clamp(2.25rem, 6vh, 4rem);
+}
+.details:focus { outline: none }
+#contacts-title {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -.05em;
+}
+.details .contacts { margin-top: 1.5rem }
 .about {
   width: min(100%, 37rem);
-  margin: clamp(1.5rem, 3.5vh, 2.5rem) auto 0;
+  margin: 0 auto;
   padding: clamp(1.25rem, 2.2vw, 1.875rem);
   text-align: left;
   background: #ffffffd9;
@@ -141,7 +180,6 @@ h1 span { display: block; color: #53565d }
   line-height: 1.6;
   text-wrap: pretty;
 }
-.about + .social { margin-top: clamp(1.2rem, 3vh, 2rem) }
 p {
   margin: 0;
   color: #55585f;
@@ -207,6 +245,7 @@ a:focus-visible { outline: 2px solid #292b2f; outline-offset: 5px }
   .contacts a { font-size: clamp(.81rem, 3.9vw, 1rem) }
 }
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
   section { animation: enter .6s ease-out both }
   body::before { animation: rise 1s cubic-bezier(.19,1,.22,1) both }
   .links { animation: enter .55s .14s both }
