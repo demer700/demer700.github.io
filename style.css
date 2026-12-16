@@ -17,6 +17,7 @@ html { background: #f5f5f6 }
 body {
   --edge: clamp(1.4rem, 7.8vw, 10rem);
   --head: clamp(5.5rem, 13vh, 8rem);
+  --foot: 4.75rem;
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
@@ -84,10 +85,27 @@ main {
   text-align: center;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: calc(100vh - var(--head));
-  min-height: calc(100svh - var(--head) - 1px);
-  padding-block: 2.5rem calc(var(--head) * .76);
+  min-height: calc(100vh - var(--head) - var(--foot));
+  min-height: calc(100svh - var(--head) - var(--foot));
+  padding-block: 2.5rem;
 }
+footer {
+  min-height: var(--foot);
+  display: grid;
+  place-items: center;
+}
+footer a {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  padding: .8rem;
+  color: #44464c;
+  font-size: .9375rem;
+  font-weight: 650;
+  text-underline-offset: .25em;
+}
+footer svg { width: 1.25rem; height: 1.25rem; fill: currentColor }
+footer a:is(:hover, :focus-visible) { color: #101114; text-decoration: underline }
 section { position: relative; z-index: 1 }
 h1 {
   margin: 0 auto .42em;
