@@ -115,6 +115,33 @@ h1 {
   letter-spacing: -.063em;
 }
 h1 span { display: block; color: #53565d }
+.about {
+  width: min(100%, 37rem);
+  margin: clamp(1.5rem, 3.5vh, 2.5rem) auto 0;
+  padding: clamp(1.25rem, 2.2vw, 1.875rem);
+  text-align: left;
+  background: #ffffffd9;
+  border: 1px solid #1b1b231f;
+  border-radius: 1.15rem;
+  box-shadow: 0 4px 8px #181c2505, 0 12px 30px #181c2508;
+}
+.about h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .65rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  letter-spacing: -.035em;
+  line-height: 1.3;
+}
+.about p {
+  max-width: none;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  color: #44464d;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.about + .social { margin-top: clamp(1.2rem, 3vh, 2rem) }
 p {
   margin: 0;
   color: #55585f;
